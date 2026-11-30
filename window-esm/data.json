@@ -317,7 +317,7 @@
     {
       "path": "browser/base/content/browser-data-submission-info-bar.js",
       "lines": 123,
-      "bug": null,
+      "bug": 2099120,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
@@ -343,7 +343,7 @@
     {
       "path": "browser/base/content/browser-customtitlebar.js",
       "lines": 79,
-      "bug": null,
+      "bug": 2099138,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
