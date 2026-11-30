@@ -27,7 +27,7 @@
       "path": "browser/base/content/browser.js",
       "object": "gUIDensity",
       "lines": 313,
-      "bug": null,
+      "bug": 2099158,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
@@ -39,7 +39,7 @@
       "path": "browser/base/content/browser.js",
       "object": "Win10TabletModeUpdater",
       "lines": 26,
-      "bug": null,
+      "bug": 2099158,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
@@ -51,7 +51,7 @@
       "path": "browser/base/content/browser.js",
       "object": "CombinedStopReload",
       "lines": 131,
-      "bug": null,
+      "bug": 2099158,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
@@ -63,7 +63,7 @@
       "path": "browser/base/content/browser.js",
       "object": "FirefoxViewHandler",
       "lines": 144,
-      "bug": null,
+      "bug": 2099158,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
@@ -78,7 +78,7 @@
       "path": "browser/base/content/browser.js",
       "object": "BrowserOffline",
       "lines": 68,
-      "bug": null,
+      "bug": 2099158,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
@@ -90,7 +90,7 @@
       "path": "browser/base/content/browser.js",
       "object": "gRestoreLastSessionObserver",
       "lines": 6,
-      "bug": null,
+      "bug": 2099158,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
@@ -103,7 +103,7 @@
       "path": "browser/base/content/browser.js",
       "object": "PanicButtonNotifier",
       "lines": 64,
-      "bug": null,
+      "bug": 2099158,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
@@ -115,7 +115,7 @@
       "path": "browser/base/content/browser.js",
       "object": "gReduceMotionManager",
       "lines": 15,
-      "bug": null,
+      "bug": 2099158,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
@@ -127,7 +127,7 @@
       "path": "browser/base/content/browser.js",
       "object": "Win7Features",
       "lines": 28,
-      "bug": null,
+      "bug": 2099158,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
