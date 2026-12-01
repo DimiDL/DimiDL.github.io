@@ -92,6 +92,7 @@
       "lines": 6,
       "bug": 2099158,
       "reviewers": [
+        "sessionstore-reviewers",
         "firefox-desktop-core-reviewers"
       ],
       "note": "Lazy getter around RestoreLastSessionObserver in SessionWindowUI.sys.mjs",
@@ -345,10 +346,14 @@
       "lines": 79,
       "bug": 2099138,
       "reviewers": [
+        "desktop-theme-reviewers",
         "firefox-desktop-core-reviewers"
       ],
       "functions": [
         "onBeforeInitialXULLayout"
+      ],
+      "featureReviewers": [
+        "tabbrowser-reviewers"
       ]
     },
     {
@@ -409,7 +414,8 @@
       ],
       "functions": [
         "_delayedStartup"
-      ]
+      ],
+      "note": "Central now loads it through browser.js#FullZoom"
     },
     {
       "path": "browser/components/downloads/content/indicator.js",
