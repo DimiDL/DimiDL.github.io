@@ -330,7 +330,7 @@
     {
       "path": "browser/base/content/browser-graphics-utils.js",
       "lines": 86,
-      "bug": null,
+      "bug": 2099949,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
