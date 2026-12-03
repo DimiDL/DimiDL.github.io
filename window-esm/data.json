@@ -363,7 +363,7 @@
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
-      "note": "Non-MOZILLA_OFFICIAL builds only",
+      "note": "Non-MOZILLA_OFFICIAL builds only. Landing failed on 2026-12-02 (conflict in the generated lib.gecko.modules.d.ts after bug 2097592 landed); rebased onto autoland to land again.",
       "functions": [
         "_delayedStartup"
       ]
