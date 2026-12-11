@@ -52,6 +52,9 @@
   tr.repeat td, tr.repeat a, tr.repeat .dir { color: var(--faint); }
   tr.repeat .obj { font-weight: 400; }
   footer { margin-top: 18px; font-size: 12px; color: var(--faint); }
+  footer button { font: inherit; margin-left: 8px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg-soft); color: var(--muted); cursor: pointer; }
+  footer button:hover:not(:disabled) { color: var(--fg); }
+  footer button:disabled { cursor: default; opacity: .6; }
   @media (max-width: 760px) { .charts { flex-direction: column; } }
 </style>
 </head>
@@ -80,7 +83,7 @@
     <tbody id="rows"></tbody>
   </table>
 
-  <footer id="footer"></footer>
+  <footer><span id="footer"></span><button id="refresh" type="button">Refresh</button></footer>
 </main>
 
 <script>
@@ -125,7 +128,7 @@ async function fetchBugs(ids) {
   if (!ids.length) {
     return new Map();
   }
-  const fields = "id,status,resolution,assigned_to,assigned_to_detail,creation_time,cf_last_resolved,summary";
+  const fields = "id,status,resolution,assigned_to,assigned_to_detail,creation_time,cf_last_resolved,last_change_time,summary";
   const url = `${BUGZILLA}/rest/bug?id=${ids.join(",")}&include_fields=${fields}`;
   const response = await fetch(url);
   if (!response.ok) {
@@ -276,6 +279,8 @@ function renderRows(groups, items) {
   $("rows").innerHTML = html;
 }
 
+let currentItems = [];
+
 async function main() {
   const data = await (await fetch("data.json", { cache: "no-store" })).json();
   document.title = data.title;
@@ -283,6 +288,7 @@ async function main() {
 
   const ids = [...new Set(data.items.filter(i => i.bug).map(i => i.bug))];
   let bugs = new Map();
+  $("error").hidden = true;
   try {
     bugs = await fetchBugs(ids);
   } catch (e) {
@@ -300,18 +306,38 @@ async function main() {
   renderDonut(items);
   renderBurndown(items);
   renderRows(data.groups, items);
-  window.addEventListener("resize", () => renderBurndown(items));
+  currentItems = items;
 
-  const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const fmt = d => d.toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+  const changes = [...bugs.values()].map(b => Date.parse(b.last_change_time)).filter(Number.isFinite);
+  const latest = changes.length ? ` Latest bug activity ${fmt(new Date(Math.max(...changes)))}.` : "";
   $("footer").textContent =
-    `Updated ${time} from Bugzilla.` + (data.linesFrom ? ` Line counts from ${data.linesFrom}.` : "");
+    `Bugzilla checked ${fmt(new Date())}.${latest}` + (data.linesFrom ? ` Line counts from ${data.linesFrom}.` : "");
 }
 
-main().catch(e => {
-  $("summary").textContent = "";
-  $("error").hidden = false;
-  $("error").textContent = `Failed to load the tracker: ${e.message}`;
+function load() {
+  return main().catch(e => {
+    $("error").hidden = false;
+    $("error").textContent = `Failed to load the tracker: ${e.message}`;
+    if (!currentItems.length) {
+      $("summary").textContent = "";
+    }
+  });
+}
+
+window.addEventListener("resize", () => {
+  if (currentItems.length) {
+    renderBurndown(currentItems);
+  }
 });
+
+$("refresh").addEventListener("click", async () => {
+  $("refresh").disabled = true;
+  await load();
+  $("refresh").disabled = false;
+});
+
+load();
 </script>
 </body>
 </html>
