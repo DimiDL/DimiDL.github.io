@@ -139,7 +139,7 @@
     {
       "path": "browser/base/content/browser-sync.js",
       "lines": 4322,
-      "bug": null,
+      "bug": 2105335,
       "reviewers": [
         "sync-reviewers",
         "firefox-desktop-core-reviewers"
@@ -151,7 +151,7 @@
     {
       "path": "browser/base/content/browser-addons.js",
       "lines": 3405,
-      "bug": null,
+      "bug": 2105334,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
@@ -166,7 +166,7 @@
     {
       "path": "browser/base/content/browser-siteProtections.js",
       "lines": 2996,
-      "bug": null,
+      "bug": 2105332,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
@@ -181,7 +181,7 @@
     {
       "path": "browser/base/content/browser-trustPanel.js",
       "lines": 2435,
-      "bug": null,
+      "bug": 2105331,
       "reviewers": [
         "urlbar-reviewers",
         "firefox-desktop-core-reviewers"
@@ -193,7 +193,7 @@
     {
       "path": "browser/base/content/browser-places.js",
       "lines": 2406,
-      "bug": null,
+      "bug": 2105330,
       "reviewers": [
         "places-reviewers",
         "firefox-desktop-core-reviewers"
@@ -207,7 +207,7 @@
     {
       "path": "browser/base/content/browser-fullScreenAndPointerLock.js",
       "lines": 1284,
-      "bug": null,
+      "bug": 2101483,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
@@ -221,7 +221,7 @@
     {
       "path": "browser/base/content/browser-sitePermissionPanel.js",
       "lines": 1269,
-      "bug": null,
+      "bug": 2105328,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
@@ -232,7 +232,7 @@
     {
       "path": "browser/base/content/browser-gestureSupport.js",
       "lines": 1061,
-      "bug": null,
+      "bug": 2105327,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
@@ -243,7 +243,7 @@
     {
       "path": "browser/base/content/browser-pageActions.js",
       "lines": 1009,
-      "bug": null,
+      "bug": 2105326,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
@@ -270,7 +270,7 @@
     {
       "path": "browser/base/content/browser-toolbarKeyNav.js",
       "lines": 462,
-      "bug": null,
+      "bug": 2105322,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
@@ -281,7 +281,7 @@
     {
       "path": "browser/base/content/browser-captivePortal.js",
       "lines": 406,
-      "bug": null,
+      "bug": 2105321,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
@@ -371,7 +371,7 @@
     {
       "path": "browser/components/sidebar/browser-sidebar.js",
       "lines": 3003,
-      "bug": null,
+      "bug": 2105333,
       "reviewers": [
         "sidebar-reviewers",
         "sidebar-reviewers-rotation!",
@@ -385,7 +385,7 @@
     {
       "path": "browser/components/customizableui/content/panelUI.js",
       "lines": 1434,
-      "bug": null,
+      "bug": 2105329,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
@@ -407,7 +407,7 @@
     {
       "path": "browser/components/tabbrowser/content/browser-fullZoom.js",
       "lines": 704,
-      "bug": null,
+      "bug": 2080279,
       "reviewers": [
         "tabbrowser-reviewers",
         "tabbrowser-reviewers-rotation!"
@@ -415,12 +415,12 @@
       "functions": [
         "_delayedStartup"
       ],
-      "note": "Central now loads it through browser.js#FullZoom"
+      "note": "Converted to FullZoom.sys.mjs, which browser.js instantiates per window"
     },
     {
       "path": "browser/components/downloads/content/indicator.js",
       "lines": 688,
-      "bug": null,
+      "bug": 2105336,
       "reviewers": [
         "firefox-desktop-core-reviewers"
       ],
